@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Generator Tool</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>Password Generator</h1>
+
+            <div class="password-display">
+                <input type="text" id="passwordInput" class="password-output" readonly
+                    placeholder="Click Generate to create a password">
+                <button id="copyBtn" class="copy-btn" title="Copy to clipboard">
+                    <span class="copy-icon">📋</span>
+                    <span class="copy-text">Copy</span>
+                </button>
+            </div>
+
+            <div class="strength-meter">
+                <div class="strength-bar">
+                    <div id="strengthFill" class="strength-fill"></div>
+                </div>
+                <p id="strengthText" class="strength-text">Password strength: —</p>
+            </div>
+
+            <div class="settings">
+                <div class="setting-group">
+                    <label for="passwordLength">Password Length: <span id="lengthValue">16</span></label>
+                    <input type="range" id="passwordLength" min="4" max="128" value="16">
+                    <small>4 - 128 characters</small>
+                </div>
+
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="uppercase" checked>
+                        <span>Uppercase (A-Z)</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="lowercase" checked>
+                        <span>Lowercase (a-z)</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="numbers" checked>
+                        <span>Numbers (0-9)</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="symbols" checked>
+                        <span>Symbols (!@#$%...)</span>
+                    </label>
+                </div>
+
+                <div class="setting-group">
+                    <label for="customPattern">Custom Pattern (optional):</label>
+                    <input type="text" id="customPattern"
+                        placeholder="e.g., ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789">
+                    <small>Define your own set of characters to use</small>
+                </div>
+
+                <div class="button-group">
+                    <button id="generateBtn" class="generate-btn">Generate Password</button>
+                    <button id="refreshBtn" class="refresh-btn" title="Generate with same settings">
+                        🔄 Refresh
+                    </button>
+                </div>
+            </div>
+
+            <div class="password-history">
+                <h3>History</h3>
+                <div id="historyList" class="history-list">
+                    <p class="empty-msg">No generated passwords yet</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
